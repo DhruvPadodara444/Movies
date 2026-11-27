@@ -1,0 +1,110 @@
+/* 
+
+.absolute img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    z-index: -1;
+}
+body::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    /* background: rgba(0, 0, 0, 0.75); */
+/*}*/
+/* Form styles */
+/*
+form {
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 2rem;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+form h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    
+}
+*/
+/* Input fields */
+/*
+.lg {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 2px solid #ff5860;
+    border-radius: 50px;
+    background-color: #333;
+    color: #fff;
+    font-size: 1rem;
+}
+
+form input:focus {
+    /* outline: 2px solid orangered; */
+    /*
+    outline: #ff55a5;
+    box-shadow: 0 0 20px 0 rgb(255 88 96 / 90%);
+}
+*/
+/* Submit button */
+/*
+form button {
+    width: 100%;
+    padding: 0.75rem;
+    /* background-color: orangered; */
+    /*
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+form button:hover {
+    box-shadow: 0 0 20px 0 rgb(255 90 96 / 90%);
+    /* outline: 2px solid orangered; */
+
+/*}*/
+/* Text below the button */
+/*
+form p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+.smt{
+    background-color: rgb(255, 255, 255);
+    color: black;
+    font-weight: bold;
+    border-radius: 40px;
+    background-image: linear-gradient(90deg, #ff55a5 0%, #ff5860 100%);
+}
+
+form p span {
+    color: #0071eb;
+    cursor: pointer;
+    font-weight:bolder;
+}
+
+form p span:hover {
+    text-decoration: underline;
+}
+.lg::-webkit-input-placeholder{
+    color: #fff;
+} 
+
+*/
