@@ -1,83 +1,229 @@
-import  React, {useState, useEffect} from 'react';
+// import  React, {useState, useEffect} from 'react';
+// import Container from 'react-bootstrap/Container';
+// import Row from 'react-bootstrap/Row';
+// import Col from 'react-bootstrap/Col';
+// import axios from 'axios';
+// import CardMoviesComponents from '../../Components/CardMovies';
+// import PaginationComponent from '../../Components/Pagination';
+// import LeftListBarComponent from '../../Components/LeftListBar';
+// import useGenres from '../../Hooks/useGenres';
+
+// const  MoviesContainer = ()=>{
+//     const [content, setContent] = useState([]);
+
+//     const [genres, setGenres] = useState([]);
+//     const [selectedGenres, setSelectedGenres] = useState([]);
+
+//     const [pageno, setPageno] = useState(1)
+//     const [paginationno, setPaginationno] = useState(0)
+//     const API_KEY = process.env.REACT_APP_NOT_SECRET_CODE;
+
+    
+//     const genreforURL = useGenres(selectedGenres)
+//     const GetDataTrending = async ()=>{
+        
+//         const {data} = await axios.get(`https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&page=${pageno}&with_genres=&language=en-US&with_genres=${genreforURL}`)
+//         setContent(data.results);
+//         setPaginationno(data.total_pages);
+//     }
+
+//     useEffect(()=>{
+//         console.log('Trending Component did mount');
+//         GetDataTrending();
+//         //eslint-disable-next-line
+//     }, [])
+
+//     useEffect(()=>{
+//         GetDataTrending();
+//         //eslint-disable-next-line
+//     }, [pageno, genreforURL])
+
+//     const handleClick = (number)=>{
+//         setPageno(number);
+//     }
+//     useEffect(()=>{
+//         console.log('Trending Component didupdate mount');
+//         GetDataTrending();
+//         //eslint-disable-next-line
+//     }, [pageno])
+//     return (
+//         <main className='homePage'>
+//             <Container>
+//                 <Row>
+//                     <Col className='col-12'>
+//                         <section>
+//                             <h1 className='txtCenter'>TOP TRANDING MOVIES</h1>
+//                         </section>
+//                     </Col>
+//                 </Row>
+//                 <Row>
+//                     <Col className='col-2'>
+//                         <LeftListBarComponent genres={genres} selectedGenres={selectedGenres} setSelectedGenres={setSelectedGenres}  setGenres={setGenres} type="movie" setPage={setPageno}/> 
+//                     </Col>
+//                     <Col className='col-10'>
+//                         <Row>
+//                                 {
+//                                     content && content.length > 0 ? content.map((item, index)=>{
+//                                         return (<CardMoviesComponents key={index} data={item} mediaType="movie"/>)
+//                                     }) : 'Loading ....'
+//                                 }
+
+//                             {
+//                                 paginationno && paginationno > 1 ? <PaginationComponent maxnum={paginationno} activenum={pageno} handleClick={handleClick}/> : ''
+//                             }
+//                         </Row>
+//                     </Col>
+                    
+//                 </Row>
+//             </Container>
+//         </main>
+//     )
+// }
+
+// export default MoviesContainer;
+
+
+
+
+
+
+
+
+import React, { useState, useEffect } from 'react';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import axios from 'axios';
+
 import CardMoviesComponents from '../../Components/CardMovies';
 import PaginationComponent from '../../Components/Pagination';
 import LeftListBarComponent from '../../Components/LeftListBar';
 import useGenres from '../../Hooks/useGenres';
 
-const  MoviesContainer = ()=>{
-    const [content, setContent] = useState([]);
+const MoviesContainer = () => {
 
+    const [content, setContent] = useState([]);
     const [genres, setGenres] = useState([]);
     const [selectedGenres, setSelectedGenres] = useState([]);
 
-    const [pageno, setPageno] = useState(1)
-    const [paginationno, setPaginationno] = useState(0)
+    const [pageno, setPageno] = useState(1);
+    const [paginationno, setPaginationno] = useState(0);
+
     const API_KEY = process.env.REACT_APP_NOT_SECRET_CODE;
 
-    
-    const genreforURL = useGenres(selectedGenres)
-    const GetDataTrending = async ()=>{
-        
-        const {data} = await axios.get(`https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&page=${pageno}&with_genres=&language=en-US&with_genres=${genreforURL}`)
-        setContent(data.results);
-        setPaginationno(data.total_pages);
-    }
+    const genreforURL = useGenres(selectedGenres);
 
-    useEffect(()=>{
-        console.log('Trending Component did mount');
+    // Fetch movies from TMDB API
+    useEffect(() => {
+
+        const GetDataTrending = async () => {
+
+            try {
+
+                const { data } = await axios.get(
+                    'https://api.themoviedb.org/3/discover/movie',
+                    {
+                        params: {
+                            api_key: API_KEY,
+                            page: pageno,
+                            language: 'en-US',
+                            ...(genreforURL ? { with_genres: genreforURL } : {})
+                        }
+                    }
+                );
+
+                setContent(data.results);
+                setPaginationno(data.total_pages);
+
+            } catch (error) {
+
+                console.error(
+                    'TMDB API Error:',
+                    error.response?.data || error.message
+                );
+
+            }
+        };
+
         GetDataTrending();
-        //eslint-disable-next-line
-    }, [])
 
-    useEffect(()=>{
-        GetDataTrending();
-        //eslint-disable-next-line
-    }, [pageno, genreforURL])
+    }, [pageno, genreforURL, API_KEY]);
 
-    const handleClick = (number)=>{
+    // Handle pagination
+    const handleClick = (number) => {
         setPageno(number);
-    }
-    useEffect(()=>{
-        console.log('Trending Component didupdate mount');
-        GetDataTrending();
-        //eslint-disable-next-line
-    }, [pageno])
+    };
+
     return (
         <main className='homePage'>
+
             <Container>
+
                 <Row>
+
                     <Col className='col-12'>
                         <section>
-                            <h1 className='txtCenter'>TOP TRANDING MOVIES</h1>
+                            <h1 className='txtCenter'>
+                                TOP TRANDING MOVIES
+                            </h1>
                         </section>
                     </Col>
+
                 </Row>
+
                 <Row>
+
                     <Col className='col-2'>
-                        <LeftListBarComponent genres={genres} selectedGenres={selectedGenres} setSelectedGenres={setSelectedGenres}  setGenres={setGenres} type="movie" setPage={setPageno}/> 
+
+                        <LeftListBarComponent
+                            genres={genres}
+                            selectedGenres={selectedGenres}
+                            setSelectedGenres={setSelectedGenres}
+                            setGenres={setGenres}
+                            type="movie"
+                            setPage={setPageno}
+                        />
+
                     </Col>
+
                     <Col className='col-10'>
+
                         <Row>
-                                {
-                                    content && content.length > 0 ? content.map((item, index)=>{
-                                        return (<CardMoviesComponents key={index} data={item} mediaType="movie"/>)
-                                    }) : 'Loading ....'
-                                }
 
                             {
-                                paginationno && paginationno > 1 ? <PaginationComponent maxnum={paginationno} activenum={pageno} handleClick={handleClick}/> : ''
+                                content && content.length > 0
+                                    ? content.map((item) => (
+                                        <CardMoviesComponents
+                                            key={item.id}
+                                            data={item}
+                                            mediaType="movie"
+                                        />
+                                    ))
+                                    : 'Loading ....'
                             }
+
+                            {
+                                paginationno && paginationno > 1
+                                    ? (
+                                        <PaginationComponent
+                                            maxnum={paginationno}
+                                            activenum={pageno}
+                                            handleClick={handleClick}
+                                        />
+                                    )
+                                    : ''
+                            }
+
                         </Row>
+
                     </Col>
-                    
+
                 </Row>
+
             </Container>
+
         </main>
-    )
-}
+    );
+};
 
 export default MoviesContainer;
