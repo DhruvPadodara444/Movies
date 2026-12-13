@@ -48,8 +48,7 @@ const app = express();
 
 const allowedOrigins = [
     "http://localhost:3000",
-    "https://movies-p1gp.vercel.app",
-    "https://movies-bp3e.vercel.app"
+    "https://movies-frontend-opal.vercel.app"
 ];
 
 app.use(cors({
