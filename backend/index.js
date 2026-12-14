@@ -35,14 +35,16 @@
 
 
 
+
 import express from "express";
 import dotenv from "dotenv";
-import databaseConnection from "./utils/database.js";
 import cookieParser from "cookie-parser";
-import userRoute from "./routes/userRoute.js";
 import cors from "cors";
 
-dotenv.config({ path: ".env" });
+import databaseConnection from "./utils/database.js";
+import userRoute from "./routes/userRoute.js";
+
+dotenv.config();
 
 const app = express();
 
@@ -68,17 +70,26 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Movies backend is running"
+    });
+});
+
+app.use(async (req, res, next) => {
+    try {
+        await databaseConnection();
+        next();
+    } catch (error) {
+        console.error("Database connection error:", error);
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed"
+        });
+    }
+});
+
 app.use("/api/v1/user", userRoute);
 
-const PORT = process.env.PORT || 8080;
-
-databaseConnection()
-    .then(() => {
-        app.listen(PORT, () => {
-            console.log(`Server listening at port ${PORT}`);
-        });
-    })
-    .catch((error) => {
-        console.error("Database connection failed:", error);
-        process.exit(1);
-    });
+export default app;
