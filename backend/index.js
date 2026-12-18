@@ -50,7 +50,7 @@ const app = express();
 
 const allowedOrigins = [
     "http://localhost:3000",
-    "https://movies-frontend-opal.vercel.app"
+    "https://movies-frontend-steel-five.vercel.app"
 ];
 
 app.use(cors({
