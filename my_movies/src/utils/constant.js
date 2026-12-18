@@ -15,7 +15,7 @@
 
 
 export const API_END_POINT =
-    "https://movies-backend-jigpf6ztt-dhruvs-projects-51cc86ba.vercel.app/api/v1/user";
+    "https://movies-backend-beta-five.vercel.app/api/v1/user";
 
 // TMDB API configuration
 export const options = {
